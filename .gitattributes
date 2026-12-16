@@ -1,0 +1,5 @@
+# Same line endings on Windows and Mac, so teammates do not get fake changes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

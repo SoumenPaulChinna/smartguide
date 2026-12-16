@@ -1,0 +1,20 @@
+{
+  "name": "nctb-smartguide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered English teaching assistant for NCTB Class 6-10 books",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "doctor": "npm run doctor --prefix server",
+    "seed": "npm run seed --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix server && npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
