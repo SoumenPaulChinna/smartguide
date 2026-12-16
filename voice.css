@@ -1,0 +1,5 @@
+.voice{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.voice h2{margin-top:0}.voice .vrow{display:flex;flex-wrap:wrap;gap:8px}
+.voice button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--g);background:#fff;color:var(--g);font:600 14px Inter,sans-serif;cursor:pointer}
+.voice button:hover{background:var(--gl)}.voice button.live{background:var(--g);color:#fff}.voice button:disabled{opacity:.5;cursor:not-allowed}
+.voice button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}

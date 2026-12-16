@@ -1,0 +1,8 @@
+fieldset.qcard{margin:14px 0;min-width:0}fieldset.qcard legend{padding:0 4px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.opt.right{border-color:var(--g);background:var(--gl)}.opt.wrong{border-color:var(--bad);background:#FDECEA}
+.score{font-size:22px;font-weight:700;color:var(--g)}
+.qrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.result{display:flex;gap:16px;align-items:center;background:var(--sunbg);border-color:transparent}.result p{margin:0}.mempty{display:grid;justify-items:center;text-align:center;gap:4px;padding:16px 0}.mempty p{margin:0}

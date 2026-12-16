@@ -1,0 +1,10 @@
+.scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.drop{border:2px dashed #B9C7BD;border-radius:18px;padding:28px;text-align:center;display:grid;gap:10px;justify-items:center}
+.drop input[type=file]{max-width:100%}
+.shot{max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+textarea.in{min-height:160px;resize:vertical;line-height:1.6}
+.sentlist{display:grid;gap:6px;margin-top:10px}
+.sline{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px/1.4 Inter,sans-serif;cursor:pointer}
+.sline:hover{background:var(--gl)}.sline.on{background:var(--hl);border-color:var(--amber)}
+@media(max-width:900px){.scan{grid-template-columns:minmax(0,1fr)}}
+.mrow{display:flex;gap:12px;align-items:center;margin-top:12px}.mrow p{margin:0}
