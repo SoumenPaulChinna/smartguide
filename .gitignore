@@ -19,3 +19,6 @@ Thumbs.db
 # test reports
 playwright-report/
 test-results/
+
+# OCR language data downloaded by tesseract.js
+*.traineddata
