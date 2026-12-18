@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 
 // The database is NOT connected in these tests, on purpose: the API must answer quickly and clearly.
+process.env.NODE_ENV = "test";
 process.env.MONGO_URI = "mongodb://127.0.0.1:1/smartguide";
 process.env.JWT_SECRET = "test-secret-at-least-16";
 let base = "";

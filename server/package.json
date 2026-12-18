@@ -9,7 +9,10 @@
     "test": "tsx --test test/*.test.ts",
     "doctor": "tsx src/scripts/doctor.ts",
     "seed": "tsx src/seed.ts",
-    "import-books": "tsx src/importBooks.ts"
+    "import-books": "tsx src/importBooks.ts",
+    "test:unit": "tsx --test test/units.test.ts test/env.test.ts test/dbErrors.test.ts test/bookParser.test.ts",
+    "test:api": "tsx --test test/*.api.test.ts test/api.test.ts",
+    "test:coverage": "c8 --reporter=text-summary --reporter=lcov --reporter=html --include=src/** --exclude=src/scripts/** tsx --test test/*.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -35,10 +38,20 @@
     "@types/jsonwebtoken": "^9.0.6",
     "@types/multer": "^1.4.11",
     "@types/node": "^20.14.9",
+    "@types/supertest": "^6.0.3",
+    "c8": "^10.1.3",
+    "mongodb-memory-server": "^10.4.3",
+    "supertest": "^7.3.2",
     "tsx": "^4.16.0",
     "typescript": "^5.5.2"
   },
   "engines": {
     "node": ">=20"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "node_modules/.cache/mongodb-binaries",
+      "version": "7.0.14"
+    }
   }
 }
