@@ -1,0 +1,26 @@
+[
+  {
+    "classLevel": 7,
+    "bookTitle": "English for Today (sample text)",
+    "chapters": [
+      {
+        "title": "My Daily Routine",
+        "text": "Rahim wakes up at six o'clock every morning. He brushes his teeth and takes a shower. After that, he eats breakfast with his family. He goes to school by bus. His friends wait for him at the gate. They study hard and play together after class."
+      },
+      {
+        "title": "A Day at the Market",
+        "text": "Sumi goes to the market with her mother. They buy fresh vegetables and fish. The shopkeeper smiles and gives them a bag. Sumi carries the bag home. She is happy to help her mother."
+      }
+    ]
+  },
+  {
+    "classLevel": 6,
+    "bookTitle": "English for Today (sample text)",
+    "chapters": [
+      {
+        "title": "Our Class",
+        "text": "My name is Mina. I am in Class Six. There are forty students in my class. Our teacher is kind. We read English every day. I like my school very much."
+      }
+    ]
+  }
+]
