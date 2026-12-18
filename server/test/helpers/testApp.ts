@@ -14,7 +14,12 @@ export type TestApp = {
   stop: () => Promise<void>;
 };
 
-export async function startTestApp(): Promise<TestApp> {
+export type TestAppOptions = {
+  /** Point the OpenAI library at a fake server (see helpers/fakeOpenAI.ts) instead of the real one. */
+  openaiBaseUrl?: string;
+};
+
+export async function startTestApp(opts: TestAppOptions = {}): Promise<TestApp> {
   // TEST_MONGO_URI (for example mongodb://127.0.0.1:27017 in CI) uses a real server instead of the
   // in-memory one. Every test file gets its own database, because test files run at the same time.
   const shared = process.env.TEST_MONGO_URI?.replace(/\/+$/, "");
@@ -24,7 +29,8 @@ export async function startTestApp(): Promise<TestApp> {
   process.env.MONGO_URI = uri;
   process.env.JWT_SECRET ??= "test-secret-at-least-16-characters";
   process.env.NODE_ENV = "test";
-  process.env.OPENAI_API_KEY = "";
+  process.env.OPENAI_API_KEY = opts.openaiBaseUrl ? "test-key" : "";
+  if (opts.openaiBaseUrl) process.env.OPENAI_BASE_URL = opts.openaiBaseUrl;
   process.env.GOOGLE_CLIENT_ID ??= "";
 
   await mongoose.connect(uri);
