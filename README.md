@@ -1,5 +1,7 @@
 # NCTB SmartGuide
 
+[![CI](https://github.com/SoumenPaulChinna/smartguide/actions/workflows/ci.yml/badge.svg)](https://github.com/SoumenPaulChinna/smartguide/actions/workflows/ci.yml)
+
 **An AI-powered English teaching assistant for NCTB Class 6–10 textbooks.**
 Students tap any sentence in their English book and get the Bangla translation, word meanings, the grammar rule and an example. They can also scan a printed page, take auto-generated quizzes, listen to lines read aloud, and track their progress with levels and badges.
 
@@ -25,7 +27,7 @@ Soumen Paul Chinna (2323138642) · Sanjid Ahmed Durjoy (2311480042)
 
 ## Tech stack
 
-React 18 + TypeScript + Vite · Node.js 20+ + Express + TypeScript · MongoDB (Mongoose) · OpenAI API (gpt-4o-mini) · Tesseract.js + sharp · Web Speech API · Zod validation · Node test runner · GitHub Actions CI
+React 18 + TypeScript + Vite · Node.js 20+ + Express + TypeScript · MongoDB (Mongoose) · OpenAI API (gpt-4o-mini) · Tesseract.js + sharp · Web Speech API · Zod validation · Google Identity Services · Node test runner, Vitest, React Testing Library, Playwright · GitHub Actions CI
 
 ## Quick start
 
@@ -62,7 +64,9 @@ Collections are created automatically. Prefer a local database? Use `mongodb://1
 | `npm run dev` | Start API and website together |
 | `npm run doctor` | Diagnose setup and database problems |
 | `npm run seed` | Load sample chapters |
-| `npm test` | Run the server test suite |
+| `npm test` | Run the server and client tests |
+| `npm run test:e2e` | Browser (end-to-end) tests |
+| `npm run test:coverage` | Tests with coverage reports |
 | `npm run typecheck` | Type-check server and client |
 | `npm run build` | Production build of both |
 
@@ -97,6 +101,8 @@ Each feature has its own files on both sides, so team members rarely edit the sa
 - [API reference](docs/API.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Software testing](docs/TESTING.md): strategy, test cases, results
+- [Sign in with Google](docs/GOOGLE-SIGN-IN.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## License
