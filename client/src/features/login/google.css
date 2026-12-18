@@ -1,0 +1,6 @@
+.google { display: grid; gap: 10px; }
+.google .or { display: flex; align-items: center; gap: 10px; color: #7a8a80; font-size: 13px; }
+.google .or::before, .google .or::after { content: ""; flex: 1; height: 1px; background: #e3eae3; }
+.google .gbtn { display: flex; justify-content: center; min-height: 44px; }
+.google .gclass { display: grid; gap: 10px; }
+.google .gclass p { margin: 0; }

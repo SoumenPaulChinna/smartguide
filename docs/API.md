@@ -18,6 +18,8 @@ Errors always look like `{ "error": "message for the user", "code": "MACHINE_COD
 | GET | `/health` | – | `{ ok, uptime, database: { state, error } }` (503 when the database is down) |
 | POST | `/auth/register` | `{ name, email, password, classLevel 6–10, avatar? }` | `{ token, user }` |
 | POST | `/auth/login` | `{ email, password }` | `{ token, user }` |
+| GET | `/auth/google/config` | – | `{ enabled, clientId }` (Google button shown only when enabled) |
+| POST | `/auth/google` | `{ credential, classLevel?, avatar? }` | `{ token, user }`, or `{ needsClass: true, name, email }` for a new student (send again with `classLevel`). See [GOOGLE-SIGN-IN.md](GOOGLE-SIGN-IN.md) |
 | GET | `/me` | – | `user` |
 | POST | `/me/avatar` | `{ avatar }` | `user` |
 | GET | `/chapters` | – | chapters of the student's class with `lineCount` |

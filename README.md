@@ -13,6 +13,7 @@ Soumen Paul Chinna (2323138642) · Sanjid Ahmed Durjoy (2311480042)
 | Feature | What it does | Needs OpenAI key |
 | --- | --- | --- |
 | Accounts | Register with class and avatar, log in, log out (JWT, bcrypt) | No |
+| Sign in with Google | Federated identity: log in with a Gmail / Google account ([setup](docs/GOOGLE-SIGN-IN.md)) | No |
 | Dashboard | Greeting, level and XP, stats, badges, word of the day, sentence search | No |
 | Digital reader | Chapters of the student's class, tappable sentences | No |
 | Line explainer | Bangla translation, word meanings, grammar, example (cached per sentence) | Yes |

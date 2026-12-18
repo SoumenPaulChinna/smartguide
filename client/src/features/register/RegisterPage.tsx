@@ -4,6 +4,8 @@ import { api, Session } from "../../api";
 import { AvatarPicker } from "../../components/Avatar";
 import AuthShell from "../../components/AuthShell";
 import { useSession } from "../../session";
+import GoogleButton from "../login/GoogleButton";
+import "../login/google.css";
 
 export default function RegisterPage() {
   const { session, setSession } = useSession();
@@ -58,6 +60,7 @@ export default function RegisterPage() {
         <p className="muted small">{["Use at least 6 characters", "Okay", "Good", "Strong"][strength]}</p>
         {err && <p className="err" role="alert">{err}</p>}
         <button className="btn" disabled={busy}>{busy ? "Creating account" : "Create account"}</button>
+        <GoogleButton text="signup_with" />
         <p className="muted">Already registered? <Link to="/login">Log in</Link></p>
       </form>
     </AuthShell>

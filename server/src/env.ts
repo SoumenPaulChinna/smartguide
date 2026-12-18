@@ -10,6 +10,8 @@ const schema = z.object({
   JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters"),
   OPENAI_API_KEY: z.string().optional().default(""),
   OPENAI_MODEL: z.string().default("gpt-4o-mini"),
+  // Optional. OAuth client id from Google Cloud Console, for "Sign in with Google".
+  GOOGLE_CLIENT_ID: z.string().trim().optional().default(""),
   CLIENT_URL: z.string().default("http://localhost:5173"),
   // Optional, comma separated, e.g. "8.8.8.8,1.1.1.1". Fixes "querySrv ECONNREFUSED" on some Macs and networks.
   DNS_SERVERS: z.string().optional().default(""),
