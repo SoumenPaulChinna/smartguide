@@ -29,7 +29,7 @@ export default function GoogleButton({ text = "signin_with" }: { text?: "signin_
   const { setSession } = useSession();
   const nav = useNavigate();
   const box = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
+  const [clientId, setClientId] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const [pending, setPending] = useState<{ credential: string; name: string } | null>(null);
   const [classLevel, setClassLevel] = useState("6");
@@ -45,23 +45,31 @@ export default function GoogleButton({ text = "signin_with" }: { text?: "signin_
     setBusy(false);
   }
 
+  // 1. Ask the server whether Google sign-in is set up, and for the client id.
   useEffect(() => {
     let live = true;
     api<{ enabled: boolean; clientId: string | null }>("/auth/google/config")
-      .then(async (c) => {
-        if (!live || !c.enabled || !c.clientId) return;
-        setEnabled(true);
-        await loadScript();
-        if (!live || !box.current || !window.google) return;
-        window.google.accounts.id.initialize({ client_id: c.clientId, callback: (r) => void send(r.credential) });
-        window.google.accounts.id.renderButton(box.current, { theme: "outline", size: "large", text, shape: "pill", width: 320 });
-      })
-      .catch((x) => live && setErr(x.message === "Could not load Google sign-in" ? x.message : ""));
+      .then((c) => { if (live && c.enabled && c.clientId) setClientId(c.clientId); })
+      .catch(() => {}); // server or database down: the status banner already says so
     return () => { live = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!enabled && !err) return null;
+  // 2. Once the button's box is on the page, load Google's script and draw the button in it.
+  useEffect(() => {
+    if (!clientId || pending) return;
+    let live = true;
+    loadScript()
+      .then(() => {
+        if (!live || !box.current || !window.google) return;
+        window.google.accounts.id.initialize({ client_id: clientId, callback: (r) => void send(r.credential) });
+        window.google.accounts.id.renderButton(box.current, { theme: "outline", size: "large", text, shape: "pill", width: 320 });
+      })
+      .catch((x) => live && setErr(x.message));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clientId, pending]);
+
+  if (!clientId) return null;
   return (
     <div className="google" data-testid="google-signin">
       <div className="or"><span>or</span></div>
